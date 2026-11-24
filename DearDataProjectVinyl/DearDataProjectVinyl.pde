@@ -1,17 +1,20 @@
 int rotation;
 void setup() {
-  size(800, 800,P3D);
+  size(800, 800);
   rotation = 0;
 }
 
 void draw(){
   
+  noStroke();
   background(35,35,40);
+  
   
   rectMode(CENTER);
   fill(65,65,70);
   rect(width/2,height/2,700,700);
   
+
   fill(15,15,18);
   noStroke();
   ellipseMode(CENTER);
@@ -25,22 +28,55 @@ void draw(){
     ellipse(width/2,height/2,r,r);
   }
 
+
+  pushMatrix();
+
   translate(width/2, height/2);
-  
   rotate(radians(rotation%360));
+
 
   noStroke();
   fill(219,13, 13);
   ellipse(0,0,200,200);
 
+  
   fill(255);
   textSize(20);
   textAlign(CENTER,CENTER);
+  text("My Music Vinyl",0,-50);
 
-;
-  text("My Music Vinyl",0,0);
+
+  popMatrix();
+
+
+  fill(255);
+  ellipse(width/2,height/2,50,50);
+
+
+  fill(30);
+  ellipse(650,150,100,100);
+
+
+  fill(150);
+  ellipse(650,150,50,50);
+
+
+  stroke(#FAD100);
+  strokeWeight(10);
+  line(650,150,650,330);
+  line(650,330,610,430);
+
+
+  stroke(#767468);
+  strokeWeight(18);
+  line(610,430,550,470);
+
+
+  noStroke();
+  fill(200);
+  ellipse(550,470,5,5);
+
 
   rotation ++;
 
-  
 }
