@@ -1,7 +1,33 @@
 int rotation;
+
+Song [] songs = new Song[100];
+
+Table musicData;
+
 void setup() {
+
+
   size(800, 800);
   rotation = 0;
+
+
+  musicData = loadTable("MusicData.csv", "header");
+
+
+for (int i = 0; i < 100; i ++){
+
+  TableRow row = musicData.getRow(i);
+
+  String name = row.getString("Song");
+  String mood = row.getString("Mood"); 
+  String genre = row.getString("Genre");
+  int duration = row.getInt("Duration");
+  songs[i] = new Song(name, mood, genre, duration);
+  
+  
+
+}
+
 }
 
 void draw(){
