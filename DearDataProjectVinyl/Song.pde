@@ -6,16 +6,18 @@ class Song{
     int duration;
 
     float radius;
-    
+    float angle;
+    float x;
+    float y;
 
-    Song(String n, String m, String g, int d, float r){
+    Song(String n, String m, String g, int d, float r, float a){
 
         name = n;
         mood = m;
         genre = g;
         duration = d;
         radius = r;
-        
+        angle = a;
 
     }
      void displaySong(){
@@ -38,7 +40,11 @@ class Song{
             fill(#E05B56);
         }
 
-        ellipse(150,0,10,10);
+        x = radius * cos(angle);
+        y = radius * sin(angle);
+
+        float size = map(duration, 66, 565, 5, 20);
+        ellipse(x,y,size,size);
         
 
     }

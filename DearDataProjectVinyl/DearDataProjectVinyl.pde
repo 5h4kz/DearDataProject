@@ -1,8 +1,13 @@
 int rotation;
 
+boolean spin = true;
+
+
 Song [] songs = new Song[100];
 
+
 Table musicData;
+
 
 void setup() {
 
@@ -23,7 +28,8 @@ for (int i = 0; i < 100; i ++){
   String genre = row.getString("Genre");
   int duration = row.getInt("Duration");
   float radius = random(110,280);
-  songs[i] = new Song(name, mood, genre, duration, radius);
+  float angle = random(0,TWO_PI);
+  songs[i] = new Song(name, mood, genre, duration, radius, angle);
   
   
 
@@ -109,6 +115,14 @@ void draw(){
   ellipse(550,470,5,5);
 
 
-  rotation ++;
+  if(spin == true){
+    rotation ++;
+  }
 
+}
+
+void keyPressed(){
+  if (key == ' '){
+    spin = !spin;
+  }
 }
