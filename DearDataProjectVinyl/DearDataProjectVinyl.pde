@@ -22,7 +22,8 @@ for (int i = 0; i < 100; i ++){
   String mood = row.getString("Mood"); 
   String genre = row.getString("Genre");
   int duration = row.getInt("Duration");
-  songs[i] = new Song(name, mood, genre, duration);
+  float radius = random(110,280);
+  songs[i] = new Song(name, mood, genre, duration, radius);
   
   
 
@@ -70,6 +71,11 @@ void draw(){
   textSize(20);
   textAlign(CENTER,CENTER);
   text("My Music Vinyl",0,-50);
+
+
+  for (int n=0; n<songs.length; n++){
+   songs[n].displaySong();
+  }
 
 
   popMatrix();
